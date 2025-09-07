@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  scraper:
+    build: .
+    container_name: indianexpress_scraper
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/indian_express_articles.db
+    command: python scraper.py
